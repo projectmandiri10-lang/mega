@@ -24,14 +24,14 @@ const projects = [
         title: "Perbaikan Jaringan Data Center",
         category: "Infrastruktur",
         location: "Telkom Serpong",
-        description: "Perbaikan total infrastruktur jaringan fiber optik dan manajemen rak server tenant."
+        description: "Perbaikan jaringan di Data Center Telkom Serpong Tangerang"
     },
     {
         image: "/portfolio/cctv-install.jpg",
-        title: "Pemasangan CCTV Outdoor",
+        title: "Perawatan Bulanan CCTV",
         category: "Keamanan",
-        location: "Kawasan Industri Bogor",
-        description: "Instalasi 32 titik kamera outdoor high-resolution untuk monitoring area pabrik."
+        location: "Sentul City, Bogor",
+        description: "Perawatan CCTV high-resolution untuk monitoring area Data Center Telkom."
     },
     {
         image: "/portfolio/lab-setup.jpg",
@@ -45,21 +45,21 @@ const projects = [
         title: "Sistem Akses Door",
         category: "Security",
         location: "Sentul City",
-        description: "Instalasi dan pemrograman sistem akses kontrol pintu terintegrasi."
+        description: "Perbaikan jaringan kelistrikan Access Door pintu Data Center Telkom Bogor"
     },
     {
         image: "/portfolio/repair-work.jpg",
         title: "Maintenance Server & PC",
         category: "Maintenance",
-        location: "Perkantoran Jakarta",
-        description: "Kontrak maintenance bulanan untuk 100+ unit PC dan optimasi performa server."
+        location: "ITC Roxy Square Jakarta",
+        description: "Perbaikan laptop dan upgrade sparepart"
     },
     {
         image: "/portfolio/outdoor-install.jpg",
-        title: "Instalasi Jarak Jauh",
+        title: "Instalasi CCTV Outdoor",
         category: "Networking",
-        location: "Luar Jawa",
-        description: "Project instalasi jaringan wireless point-to-point jarak jauh untuk area perkebunan."
+        location: "Sentul City, Bogor",
+        description: "Instalasi CCTV outdor hight Resolution di Data Center Telkom Bogor"
     },
 ];
 
