@@ -5,7 +5,8 @@ import { Helmet, HelmetProvider } from "react-helmet-async";
 import {
   Monitor, Wifi, Camera, Globe, Smartphone, Server, MapPin, Phone, Mail,
   Facebook, Instagram, Twitter, ShieldCheck, Clock, Users, Trophy, Star,
-  CheckCircle, ArrowRight, Zap, Target, Award, TrendingUp, ChevronDown, Cpu
+  CheckCircle, ArrowRight, Zap, Target, Award, TrendingUp, ChevronDown, Cpu,
+  Store, BarChart3, LayoutDashboard, Database
 } from 'lucide-react';
 
 // Import Pages
@@ -351,6 +352,110 @@ function ServicesSection() {
             <ArrowRight className="w-5 h-5" />
           </a>
         </motion.div>
+      </div>
+    </section>
+  );
+}
+
+
+// Product Showcase Section (IDCashier)
+function ProductShowcase() {
+  return (
+    <section className="py-24 px-6 bg-gradient-to-b from-black to-[#0a0f1c] relative overflow-hidden">
+      {/* Background Glow */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-tech-blue/10 rounded-full blur-[100px] animate-pulse-slow"></div>
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+
+
+            <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-tech-blue/10 border border-tech-blue/20 text-tech-blue text-3xl font-bold mb-8">
+              <Store className="w-8 h-8" />
+              <span>PRODUK APLIKASI WEBSITE</span>
+            </div>
+
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+              Kelola Bisnis Lebih Mudah dengan <span className="text-gradient">IDCashier</span>
+            </h2>
+
+            <p className="text-gray-400 text-lg mb-8 leading-relaxed">
+              Aplikasi kasir online berbasis cloud yang dirancang untuk membantu UMKM hingga bisnis menengah.
+              Pantau penjualan, stok, dan laporan keuangan dari mana saja, kapan saja.
+            </p>
+
+            <div className="space-y-6 mb-10">
+              <div className="flex gap-4">
+                <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-cyber-cyan shrink-0">
+                  <LayoutDashboard className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="text-white font-bold text-lg mb-1">Dashboard Realtime</h4>
+                  <p className="text-gray-400 text-sm">Pantau omzet dan performa toko secara langsung melalui dashboard interaktif.</p>
+                </div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-cyber-cyan shrink-0">
+                  <Database className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="text-white font-bold text-lg mb-1">Manajemen Stok</h4>
+                  <p className="text-gray-400 text-sm">Kontrol persediaan barang masuk dan keluar dengan akurat untuk mencegah selisih stok.</p>
+                </div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-cyber-cyan shrink-0">
+                  <BarChart3 className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="text-white font-bold text-lg mb-1">Laporan Keuangan</h4>
+                  <p className="text-gray-400 text-sm">Laporan laba rugi otomatis yang detail untuk analisa perkembangan bisnis Anda.</p>
+                </div>
+              </div>
+            </div>
+
+            <a
+              href="https://idcashier.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-tech-blue to-cyber-cyan text-white font-bold shadow-lg hover:shadow-cyber-cyan/50 transition-all duration-300 transform hover:-translate-y-1"
+            >
+              Coba Gratis Sekarang
+              <ArrowRight className="w-5 h-5" />
+            </a>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="relative"
+          >
+            {/* Devices Mockup Placeholder */}
+            <div className="relative rounded-2xl overflow-hidden glass border border-white/10 shadow-2xl">
+              <div className="absolute inset-0 bg-gradient-to-br from-tech-blue/20 to-transparent"></div>
+              <img
+                src="https://images.unsplash.com/photo-1556742049-0cfed4f7a07d?w=800&q=80"
+                alt="IDCashier Dashboard Preview"
+                className="w-full h-auto object-cover opacity-90 hover:scale-105 transition-transform duration-700"
+              />
+
+              {/* Floating Badge */}
+              <div className="absolute bottom-6 right-6 p-4 rounded-xl bg-black/80 backdrop-blur border border-white/10 flex items-center gap-3 shadow-xl animate-float">
+                <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse"></div>
+                <span className="text-white font-semibold text-sm">System Online</span>
+              </div>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -912,6 +1017,7 @@ function Home() {
       <HeroSection />
       <StatsSection />
       <ServicesSection />
+      <ProductShowcase />
       <WhyChooseUsSection />
       <ProcessSection />
       <TestimonialsSection />
