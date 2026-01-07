@@ -2,10 +2,10 @@ import React, { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Helmet, HelmetProvider } from "react-helmet-async";
-import { 
-  Monitor, Wifi, Camera, Globe, Smartphone, Server, MapPin, Phone, Mail, 
-  Facebook, Instagram, Twitter, ShieldCheck, Clock, Users, Trophy, Star, 
-  CheckCircle, ArrowRight, Zap, Target, Award, TrendingUp, ChevronDown
+import {
+  Monitor, Wifi, Camera, Globe, Smartphone, Server, MapPin, Phone, Mail,
+  Facebook, Instagram, Twitter, ShieldCheck, Clock, Users, Trophy, Star,
+  CheckCircle, ArrowRight, Zap, Target, Award, TrendingUp, ChevronDown, Cpu
 } from 'lucide-react';
 
 // Import Pages
@@ -13,6 +13,7 @@ import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfService from './pages/TermsOfService';
 import Disclaimer from './pages/Disclaimer';
 import RefundPolicy from './pages/RefundPolicy';
+import Portfolio from './pages/Portfolio';
 
 const useReduceMotion = () => {
   const [reduce, setReduce] = useState(false);
@@ -89,7 +90,7 @@ function HeroSection() {
       {/* Grid Pattern Overlay */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f1f1f_1px,transparent_1px),linear-gradient(to_bottom,#1f1f1f_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)] opacity-20"></div>
 
-      <motion.div 
+      <motion.div
         style={reduceMotion ? undefined : { y, opacity }}
         className="relative z-10 max-w-6xl mx-auto px-6 text-center"
       >
@@ -121,7 +122,7 @@ function HeroSection() {
           transition={{ duration: 0.8, delay: 0.6 }}
           className="text-lg md:text-xl text-gray-400 mb-10 max-w-3xl mx-auto leading-relaxed"
         >
-          Dari service komputer, instalasi jaringan, hingga pengembangan aplikasi custom. 
+          Dari service komputer, instalasi jaringan, hingga pengembangan aplikasi custom.
           Kami adalah partner teknologi terpercaya untuk transformasi digital bisnis Anda.
         </motion.p>
 
@@ -198,7 +199,7 @@ function StatsSection() {
   return (
     <section className="py-20 px-6 bg-gradient-to-b from-[#0f1419] to-black relative overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(21,96,189,0.1),transparent_70%)]"></div>
-      
+
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {stats.map((stat, index) => (
@@ -247,9 +248,9 @@ const services = [
   },
   {
     icon: <Globe className="w-10 h-10" />,
-    title: "Pembuatan Website",
-    description: "Jasa pembuatan website company profile, toko online, & landing page profesional. Responsive, SEO friendly, dan mudah dikelola.",
-    features: ["Responsive Design", "SEO Optimized", "CMS Integration"]
+    title: "Website & Web Apps",
+    description: "Pembuatan website company profile, toko online, hingga aplikasi web custom yang kompleks (SaaS/ERP). Modern, cepat, dan aman.",
+    features: ["Web Application", "Responsive Design", "SEO Optimized"]
   },
   {
     icon: <Smartphone className="w-10 h-10" />,
@@ -262,6 +263,12 @@ const services = [
     title: "IT Consultant",
     description: "Konsultasi solusi IT menyeluruh untuk efisiensi & keamanan sistem bisnis. Audit IT, planning, dan implementasi infrastruktur.",
     features: ["IT Audit", "Infrastructure Planning", "Security Consulting"]
+  },
+  {
+    icon: <Cpu className="w-10 h-10" />,
+    title: "IoT Smart Home",
+    description: "Instalasi perangkat rumah pintar untuk otomatisasi lampu, AC, gembok pintu, dll. Kontrol rumah Anda dari jarak jauh via smartphone.",
+    features: ["Smart Control", "Home Automation", "Energy Saving"]
   }
 ];
 
@@ -270,7 +277,7 @@ function ServicesSection() {
     <section id="services" className="py-24 px-6 bg-black relative">
       {/* Background Decoration */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f1f1f_1px,transparent_1px),linear-gradient(to_bottom,#1f1f1f_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-10"></div>
-      
+
       <div className="max-w-7xl mx-auto relative z-10">
         <motion.div
           initial={{ y: 30, opacity: 0 }}
@@ -286,11 +293,11 @@ function ServicesSection() {
             <span className="text-gradient">Solusi IT Terlengkap</span>
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-            Dari hardware hingga software, kami menyediakan layanan IT profesional 
+            Dari hardware hingga software, kami menyediakan layanan IT profesional
             untuk mendukung pertumbuhan bisnis Anda.
           </p>
         </motion.div>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, index) => (
             <motion.div
@@ -304,7 +311,7 @@ function ServicesSection() {
             >
               {/* Hover Gradient Effect */}
               <div className="absolute inset-0 bg-gradient-to-br from-tech-blue/0 via-cyber-cyan/0 to-tech-blue/0 opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
-              
+
               <div className="relative z-10">
                 <div className="mb-6 inline-flex p-4 rounded-xl bg-gradient-to-br from-tech-blue/20 to-cyber-cyan/20 text-cyber-cyan group-hover:scale-110 transition-transform duration-300">
                   {service.icon}
@@ -378,7 +385,7 @@ function WhyChooseUsSection() {
     <section className="py-24 px-6 bg-gradient-to-b from-black to-[#0a0f1c] relative overflow-hidden">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0">
-        <img 
+        <img
           src="https://images.pexels.com/photos/3184357/pexels-photo-3184357.jpeg"
           alt="Team collaboration - fauxels on Pexels"
           className="w-full h-full object-cover opacity-10"
@@ -443,21 +450,21 @@ function TestimonialsSection() {
     {
       name: "Budi Santoso",
       role: "Owner Cafe & Resto",
-      image: "https://i.pravatar.cc/150?u=budi",
+      image: "/testimonials/Budi.jpeg",
       rating: 5,
       text: "Pasang CCTV dan WiFi untuk cafe saya. Hasilnya sangat memuaskan! Teknisi profesional, harga terjangkau, dan hasilnya rapi. Sekarang saya bisa pantau cafe dari rumah."
     },
     {
       name: "Sarah Wijaya",
       role: "Marketing Manager",
-      image: "https://i.pravatar.cc/150?u=sarah",
+      image: "/testimonials/Sarah.jpeg",
       rating: 5,
       text: "Laptop kantor saya bermasalah dan deadline mendekat. Tim Mega Komputer response sangat cepat dan langsung datang. Service tuntas dalam hitungan jam. Sangat recommended!"
     },
     {
       name: "Ahmad Rahman",
       role: "Pemilik Toko Online",
-      image: "https://i.pravatar.cc/150?u=ahmad",
+      image: "/testimonials/Ahmad.jpeg",
       rating: 5,
       text: "Website toko online saya dibuat oleh Mega Komputer. Tampilannya modern, mudah digunakan, dan orderan jadi meningkat. Terima kasih atas kerja kerasnya!"
     }
@@ -503,8 +510,8 @@ function TestimonialsSection() {
                 "{testimonial.text}"
               </p>
               <div className="flex items-center gap-4">
-                <img 
-                  src={testimonial.image} 
+                <img
+                  src={testimonial.image}
                   alt={testimonial.name}
                   className="w-12 h-12 rounded-full"
                   style={{ width: '48px', height: '48px' }}
@@ -550,7 +557,7 @@ function ProcessSection() {
   return (
     <section className="py-24 px-6 bg-black relative overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(0,217,255,0.1),transparent_50%)]"></div>
-      
+
       <div className="max-w-7xl mx-auto relative z-10">
         <motion.div
           initial={{ y: 30, opacity: 0 }}
@@ -584,7 +591,7 @@ function ProcessSection() {
               {index < steps.length - 1 && (
                 <div className="hidden lg:block absolute top-16 left-full w-full h-0.5 bg-gradient-to-r from-cyber-cyan/50 to-transparent"></div>
               )}
-              
+
               <div className="text-center">
                 <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br from-tech-blue to-cyber-cyan mb-6 group-hover:scale-110 transition-transform duration-300">
                   <span className="text-4xl font-bold text-white">{step.number}</span>
@@ -667,16 +674,14 @@ function FAQSection() {
                 className="w-full px-6 py-5 flex justify-between items-center text-left hover:bg-white/10 transition-colors"
               >
                 <span className="font-semibold text-white pr-4">{faq.question}</span>
-                <ChevronDown 
-                  className={`w-5 h-5 text-cyber-cyan flex-shrink-0 transition-transform duration-300 ${
-                    openIndex === index ? 'rotate-180' : ''
-                  }`}
+                <ChevronDown
+                  className={`w-5 h-5 text-cyber-cyan flex-shrink-0 transition-transform duration-300 ${openIndex === index ? 'rotate-180' : ''
+                    }`}
                 />
               </button>
               <div
-                className={`overflow-hidden transition-all duration-300 ${
-                  openIndex === index ? 'max-h-96' : 'max-h-0'
-                }`}
+                className={`overflow-hidden transition-all duration-300 ${openIndex === index ? 'max-h-96' : 'max-h-0'
+                  }`}
               >
                 <div className="px-6 pb-5 text-gray-400 leading-relaxed">
                   {faq.answer}
@@ -711,7 +716,7 @@ function CTASection() {
           Siap Tingkatkan Performa IT Bisnis Anda?
         </h2>
         <p className="text-xl text-white/90 mb-10 max-w-2xl mx-auto">
-          Konsultasikan kebutuhan IT Anda dengan tim expert kami. Dapatkan solusi terbaik 
+          Konsultasikan kebutuhan IT Anda dengan tim expert kami. Dapatkan solusi terbaik
           yang disesuaikan dengan budget dan kebutuhan bisnis.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -755,7 +760,7 @@ function MapsSection() {
             Kantor kami berlokasi strategis di Tangerang, mudah diakses dari berbagai area
           </p>
         </motion.div>
-        
+
         <motion.div
           initial={{ y: 20, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
@@ -775,7 +780,7 @@ function MapsSection() {
             ></iframe>
           </div>
         </motion.div>
-        
+
         <motion.div
           initial={{ y: 20, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
@@ -806,7 +811,7 @@ function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <img src="/logo.png" alt="Logo" className="w-12 h-12 object-contain" />
+              <img src="/logo.svg" alt="Logo" className="w-12 h-12 object-contain" />
               <h3 className="text-2xl font-bold text-gradient">MEGA KOMPUTER</h3>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">
@@ -928,9 +933,15 @@ export default function App() {
           <nav className="fixed top-0 w-full bg-black/80 backdrop-blur-xl border-b border-white/10 z-50">
             <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
               <Link to="/" className="flex items-center gap-2 text-xl font-bold text-gradient tracking-wider group">
-                <img src="/logo.png" alt="Logo" className="w-10 h-10 object-contain group-hover:rotate-12 transition-transform duration-300" />
+                <img src="/logo.svg" alt="Logo" className="w-10 h-10 object-contain group-hover:rotate-12 transition-transform duration-300" />
                 MEGA KOMPUTER
               </Link>
+              <div className="hidden md:flex items-center gap-8">
+                <Link to="/" className="text-sm font-medium text-gray-300 hover:text-white transition-colors">Home</Link>
+                <a href="#services" className="text-sm font-medium text-gray-300 hover:text-white transition-colors">Layanan</a>
+                <Link to="/portfolio" className="text-sm font-medium text-gray-300 hover:text-white transition-colors">Portfolio</Link>
+                <a href="#maps" className="text-sm font-medium text-gray-300 hover:text-white transition-colors">Kontak</a>
+              </div>
               <a
                 href="https://wa.me/6285156861485"
                 target="_blank"
@@ -944,6 +955,7 @@ export default function App() {
 
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/portfolio" element={<Portfolio />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />
             <Route path="/disclaimer" element={<Disclaimer />} />
