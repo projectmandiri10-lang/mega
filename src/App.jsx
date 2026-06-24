@@ -917,7 +917,7 @@ export default function App() {
         <ScrollToTop />
         <div className="bg-black text-white font-body">
           {/* Navigation */}
-          <nav className="fixed top-0 w-full bg-black/80 backdrop-blur-xl border-b border-white/10 z-50">
+          <nav className="relative w-full bg-black/80 backdrop-blur-xl border-b border-white/10 z-50 md:fixed md:top-0">
             <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
               <Link to="/" className="flex items-center gap-2 text-xl font-bold text-gradient tracking-wider group">
                 <img src="/logo.svg" alt="Logo" className="w-10 h-10 object-contain group-hover:rotate-12 transition-transform duration-300" />
@@ -961,14 +961,16 @@ export default function App() {
             </div>
           </nav>
 
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/portfolio" element={<Portfolio />} />
-            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-            <Route path="/terms-of-service" element={<TermsOfService />} />
-            <Route path="/disclaimer" element={<Disclaimer />} />
-            <Route path="/refund-policy" element={<RefundPolicy />} />
-          </Routes>
+          <main className="md:pt-24">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/portfolio" element={<Portfolio />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/terms-of-service" element={<TermsOfService />} />
+              <Route path="/disclaimer" element={<Disclaimer />} />
+              <Route path="/refund-policy" element={<RefundPolicy />} />
+            </Routes>
+          </main>
 
           <Footer />
 
